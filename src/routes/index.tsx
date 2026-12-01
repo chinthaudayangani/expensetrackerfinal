@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { MinusCircle, PlusCircle } from "lucide-react";
+import { MinusCircle, PlusCircle, Upload } from "lucide-react";
 import { expensesByCategory, formatEuro, sortNewestFirst } from "@/lib/finance";
 import { useFinance } from "@/lib/finance-store";
 import { categoryIcon } from "@/lib/category-icons";
@@ -50,6 +50,11 @@ function Dashboard() {
             <Button asChild variant="outline">
               <Link to="/expense">
                 <MinusCircle /> Add expense
+              </Link>
+            </Button>
+            <Button asChild variant="secondary" className="col-span-2 sm:col-span-1">
+              <Link to="/import">
+                <Upload /> Import statement
               </Link>
             </Button>
           </>
