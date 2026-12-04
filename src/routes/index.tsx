@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { MinusCircle, PlusCircle, Upload } from "lucide-react";
-import { expensesByCategory, formatEuro, sortNewestFirst } from "@/lib/finance";
+import { MinusCircle, PlusCircle, Upload, Wallet } from "lucide-react";
+import { calculateTotals, expensesByCategory, formatEuro, sortNewestFirst } from "@/lib/finance";
 import { useFinance } from "@/lib/finance-store";
 import { categoryIcon } from "@/lib/category-icons";
-import { PageHeader, Panel } from "@/components/PageHeader";
+import { Panel } from "@/components/PageHeader";
 import { BudgetSummary } from "@/components/BudgetSummary";
 import { SummaryCards } from "@/components/SummaryCards";
 import { TransactionList } from "@/components/TransactionList";
@@ -34,32 +34,46 @@ function Dashboard() {
   const recent = sortNewestFirst(transactions).slice(0, 5);
   const byCategory = expensesByCategory(transactions);
   const maxCat = byCategory[0]?.amount ?? 0;
+  const { totalIncome, totalExpenses, balance } = calculateTotals(transactions);
+  const monthLabel = new Date().toLocaleDateString("en-IE", { month: "long", year: "numeric" });
 
   return (
     <>
-      <PageHeader
-        title="Dashboard"
-        description="A quick look at your money."
-        actions={
-          <>
-            <Button asChild>
+      <section className="relative mb-5 overflow-hidden rounded-3xl bg-hero-gradient p-6 text-primary-foreground shadow-hero sm:p-8">
+        <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-primary-foreground/10" />
+        <div className="pointer-events-none absolute -bottom-20 right-24 h-40 w-40 rounded-full bg-primary-foreground/10" />
+        <div className="relative flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div className="min-w-0">
+            <p className="flex items-center gap-2 text-sm font-medium opacity-90">
+              <Wallet className="h-4 w-4" /> Your money · {monthLabel}
+            </p>
+            <p className="mt-3 text-sm opacity-80">Remaining balance</p>
+            <p className="font-display text-4xl font-bold tracking-tight tabular sm:text-5xl">
+              {formatEuro(balance)}
+            </p>
+            <p className="mt-2 text-sm opacity-90 tabular">
+              {formatEuro(totalIncome)} in · {formatEuro(totalExpenses)} out
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-col sm:items-stretch">
+            <Button asChild variant="secondary">
               <Link to="/income">
                 <PlusCircle /> Add income
               </Link>
             </Button>
-            <Button asChild variant="outline">
+            <Button asChild variant="secondary">
               <Link to="/expense">
                 <MinusCircle /> Add expense
               </Link>
             </Button>
-            <Button asChild variant="secondary" className="col-span-2 sm:col-span-1">
+            <Button asChild variant="outline" className="col-span-2 border-primary-foreground/40 bg-transparent text-primary-foreground hover:bg-primary-foreground/15 hover:text-primary-foreground sm:col-span-1">
               <Link to="/import">
                 <Upload /> Import statement
               </Link>
             </Button>
-          </>
-        }
-      />
+          </div>
+        </div>
+      </section>
 
       <SummaryCards />
 
