@@ -8,6 +8,13 @@
       "when": 1796474615423,
       "tag": "0000_create_user_profiles",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796475102734,
+      "tag": "0001_allow_generated_profile_usernames",
+      "breakpoints": true
     }
   ]
 }
