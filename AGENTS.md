@@ -34,3 +34,4 @@ use the editor.
 - Money math and validation live in pure functions in `src/lib/finance.ts` (tested in `finance.test.ts`); UI never computes totals itself — keeps rules in one testable place.
 - App state (transactions + budget) is a localStorage-backed external store read via `useSyncExternalStore` in `src/lib/finance-store.ts`; server snapshot is empty so SSR never touches `window`.
 - Bank-statement import parsing lives in pure `src/lib/statement-import.ts` (tested); the import page only reads the file (xlsx, loaded lazily in the browser) and saves via `importTransactions` — keeps parsing rules testable and the spreadsheet library out of SSR.
+- Accounts use Lovable Cloud email/password authentication with username profiles; tracker pages live under `_authenticated` while auth and recovery stay public — preserves existing URLs behind one session gate.

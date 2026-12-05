@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AppHeader } from "@/components/AppHeader";
 import { Toaster } from "@/components/ui/sonner";
+import { AuthProvider } from "@/hooks/use-auth";
 
 function NotFoundComponent() {
   return (
@@ -135,17 +136,19 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="min-h-screen">
-        <AppHeader />
-        <main className="mx-auto max-w-6xl px-4 pb-8 pt-5 sm:px-6 sm:pt-8 md:pb-12">
-          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-          <Outlet />
-        </main>
-        <footer className="mx-auto max-w-6xl px-4 pb-28 text-center text-xs text-muted-foreground sm:px-6 md:pb-8 md:text-left">
-          Your data is saved only in this browser.
-        </footer>
-      </div>
-      <Toaster position="top-center" />
+      <AuthProvider>
+        <div className="min-h-screen">
+          <AppHeader />
+          <main className="mx-auto max-w-6xl px-4 pb-8 pt-5 sm:px-6 sm:pt-8 md:pb-12">
+            {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+            <Outlet />
+          </main>
+          <footer className="mx-auto max-w-6xl px-4 pb-28 text-center text-xs text-muted-foreground sm:px-6 md:pb-8 md:text-left">
+            Your data is saved only in this browser.
+          </footer>
+        </div>
+        <Toaster position="top-center" />
+      </AuthProvider>
     </QueryClientProvider>
   );
 }

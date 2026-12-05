@@ -14,7 +14,7 @@ import { TransactionList } from "@/components/TransactionList";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/history")({
+export const Route = createFileRoute("/_authenticated/history")({
   head: () => ({
     meta: [
       { title: "Transaction History · Personal Expense Tracker" },
