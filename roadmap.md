@@ -6,4 +6,3 @@
 - [x] Mobile: perfect phone layout — spacing and mobile-friendly navigation
 - [x] Soft green colour theme throughout the app; more modern and polished while staying simple
 - [x] Import transactions from a bank statement or Excel/CSV file into the dashboard
-- [ ] Sign in: secure email/password accounts, username profiles, and protected tracker pages

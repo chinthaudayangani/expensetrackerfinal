@@ -14,7 +14,6 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AppHeader } from "@/components/AppHeader";
 import { Toaster } from "@/components/ui/sonner";
-import { AuthProvider } from "@/hooks/use-auth";
 
 function NotFoundComponent() {
   return (
@@ -136,7 +135,6 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <AuthProvider>
         <div className="min-h-screen">
           <AppHeader />
           <main className="mx-auto max-w-6xl px-4 pb-8 pt-5 sm:px-6 sm:pt-8 md:pb-12">
@@ -148,7 +146,6 @@ function RootComponent() {
           </footer>
         </div>
         <Toaster position="top-center" />
-      </AuthProvider>
     </QueryClientProvider>
   );
 }

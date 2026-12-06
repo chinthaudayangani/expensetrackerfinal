@@ -1,10 +1,5 @@
-import { useState } from "react";
-import { Link, useNavigate } from "@tanstack/react-router";
-import { useQueryClient } from "@tanstack/react-query";
-import { History, LayoutDashboard, LoaderCircle, LogIn, LogOut, MinusCircle, PiggyBank, PlusCircle, Sprout, Upload, UserRound } from "lucide-react";
-import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
-import { useAuth } from "@/hooks/use-auth";
+import { Link } from "@tanstack/react-router";
+import { History, LayoutDashboard, MinusCircle, PiggyBank, PlusCircle, Sprout, Upload } from "lucide-react";
 
 const NAV = [
   { to: "/", label: "Dashboard", short: "Home", icon: LayoutDashboard, exact: true },
@@ -15,25 +10,6 @@ const NAV = [
 ] as const;
 
 export function AppHeader() {
-  const navigate = useNavigate();
-  const queryClient = useQueryClient();
-  const { session } = useAuth();
-  const [signingOut, setSigningOut] = useState(false);
-  const username = session?.user.user_metadata["username"];
-
-  async function handleSignOut() {
-    setSigningOut(true);
-    await queryClient.cancelQueries();
-    queryClient.clear();
-    const { error } = await supabase.auth.signOut();
-    setSigningOut(false);
-    if (error) {
-      toast.error("Couldn't sign out. Please try again.");
-      return;
-    }
-    await navigate({ to: "/auth", replace: true });
-  }
-
   return (
     <>
       <header className="sticky top-0 z-30 border-b border-border/70 bg-background/80 backdrop-blur-lg">
@@ -47,7 +23,7 @@ export function AppHeader() {
             </span>
           </Link>
 
-          {session && (
+          {(
             <nav aria-label="Main" className="hidden md:block">
               <ul className="flex items-center gap-1 rounded-full border border-border/70 bg-card/70 p-1 shadow-card">
                 {NAV.map(({ to, label, icon: Icon, exact }) => (
@@ -70,45 +46,19 @@ export function AppHeader() {
           )}
 
           <div className="flex shrink-0 items-center gap-2">
-            {session ? (
-              <>
-                <Link
-                  to="/import"
-                  className="flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-sm font-medium text-secondary-foreground shadow-card transition-colors hover:bg-secondary"
-                  activeProps={{ className: "bg-secondary" }}
-                >
-                  <Upload className="h-4 w-4" />
-                  <span>Import</span>
-                </Link>
-                {typeof username === "string" && (
-                  <span className="hidden items-center gap-1.5 text-sm font-medium text-muted-foreground xl:flex">
-                    <UserRound className="h-4 w-4" /> {username}
-                  </span>
-                )}
-                <button
-                  type="button"
-                  onClick={handleSignOut}
-                  disabled={signingOut}
-                  aria-label="Sign out"
-                  title="Sign out"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card text-muted-foreground shadow-card transition-colors hover:bg-secondary hover:text-foreground disabled:opacity-50"
-                >
-                  {signingOut ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <LogOut className="h-4 w-4" />}
-                </button>
-              </>
-            ) : (
-              <Link
-                to="/auth"
-                className="flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-card transition-colors hover:bg-primary/90"
-              >
-                <LogIn className="h-4 w-4" /> Sign in
-              </Link>
-            )}
+            <Link
+              to="/import"
+              className="flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-sm font-medium text-secondary-foreground shadow-card transition-colors hover:bg-secondary"
+              activeProps={{ className: "bg-secondary" }}
+            >
+              <Upload className="h-4 w-4" />
+              <span>Import</span>
+            </Link>
           </div>
         </div>
       </header>
 
-      {session && (
+      {(
         <nav
           aria-label="Main mobile"
           className="fixed inset-x-0 bottom-0 z-40 border-t border-border/70 bg-card/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-16px_var(--color-foreground)] backdrop-blur-lg md:hidden"

@@ -9,226 +9,147 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
-import { Route as AuthenticatedBudgetRouteImport } from './routes/_authenticated/budget'
-import { Route as AuthenticatedExpenseRouteImport } from './routes/_authenticated/expense'
-import { Route as AuthenticatedHistoryRouteImport } from './routes/_authenticated/history'
-import { Route as AuthenticatedImportRouteImport } from './routes/_authenticated/import'
-import { Route as AuthenticatedIncomeRouteImport } from './routes/_authenticated/income'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as BudgetRouteImport } from './routes/budget'
+import { Route as ExpenseRouteImport } from './routes/expense'
+import { Route as HistoryRouteImport } from './routes/history'
+import { Route as ImportRouteImport } from './routes/import'
+import { Route as IncomeRouteImport } from './routes/income'
 
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ResetPasswordRoute = ResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
+const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => AuthenticatedRouteRoute,
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedBudgetRoute = AuthenticatedBudgetRouteImport.update({
+const BudgetRoute = BudgetRouteImport.update({
   id: '/budget',
   path: '/budget',
-  getParentRoute: () => AuthenticatedRouteRoute,
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedExpenseRoute = AuthenticatedExpenseRouteImport.update({
+const ExpenseRoute = ExpenseRouteImport.update({
   id: '/expense',
   path: '/expense',
-  getParentRoute: () => AuthenticatedRouteRoute,
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedHistoryRoute = AuthenticatedHistoryRouteImport.update({
+const HistoryRoute = HistoryRouteImport.update({
   id: '/history',
   path: '/history',
-  getParentRoute: () => AuthenticatedRouteRoute,
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedImportRoute = AuthenticatedImportRouteImport.update({
+const ImportRoute = ImportRouteImport.update({
   id: '/import',
   path: '/import',
-  getParentRoute: () => AuthenticatedRouteRoute,
+  getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedIncomeRoute = AuthenticatedIncomeRouteImport.update({
+const IncomeRoute = IncomeRouteImport.update({
   id: '/income',
   path: '/income',
-  getParentRoute: () => AuthenticatedRouteRoute,
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof AuthenticatedIndexRoute
-  '/auth': typeof AuthRoute
-  '/reset-password': typeof ResetPasswordRoute
-  '/budget': typeof AuthenticatedBudgetRoute
-  '/expense': typeof AuthenticatedExpenseRoute
-  '/history': typeof AuthenticatedHistoryRoute
-  '/import': typeof AuthenticatedImportRoute
-  '/income': typeof AuthenticatedIncomeRoute
+  '/': typeof IndexRoute
+  '/budget': typeof BudgetRoute
+  '/expense': typeof ExpenseRoute
+  '/history': typeof HistoryRoute
+  '/import': typeof ImportRoute
+  '/income': typeof IncomeRoute
 }
 export interface FileRoutesByTo {
-  '/auth': typeof AuthRoute
-  '/reset-password': typeof ResetPasswordRoute
-  '/budget': typeof AuthenticatedBudgetRoute
-  '/expense': typeof AuthenticatedExpenseRoute
-  '/history': typeof AuthenticatedHistoryRoute
-  '/import': typeof AuthenticatedImportRoute
-  '/income': typeof AuthenticatedIncomeRoute
-  '/': typeof AuthenticatedIndexRoute
+  '/': typeof IndexRoute
+  '/budget': typeof BudgetRoute
+  '/expense': typeof ExpenseRoute
+  '/history': typeof HistoryRoute
+  '/import': typeof ImportRoute
+  '/income': typeof IncomeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
-  '/auth': typeof AuthRoute
-  '/reset-password': typeof ResetPasswordRoute
-  '/_authenticated/budget': typeof AuthenticatedBudgetRoute
-  '/_authenticated/expense': typeof AuthenticatedExpenseRoute
-  '/_authenticated/history': typeof AuthenticatedHistoryRoute
-  '/_authenticated/import': typeof AuthenticatedImportRoute
-  '/_authenticated/income': typeof AuthenticatedIncomeRoute
-  '/_authenticated/': typeof AuthenticatedIndexRoute
+  '/': typeof IndexRoute
+  '/budget': typeof BudgetRoute
+  '/expense': typeof ExpenseRoute
+  '/history': typeof HistoryRoute
+  '/import': typeof ImportRoute
+  '/income': typeof IncomeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/auth'
-    | '/reset-password'
-    | '/budget'
-    | '/expense'
-    | '/history'
-    | '/import'
-    | '/income'
+  fullPaths: '/' | '/budget' | '/expense' | '/history' | '/import' | '/income'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/auth'
-    | '/reset-password'
-    | '/budget'
-    | '/expense'
-    | '/history'
-    | '/import'
-    | '/income'
-    | '/'
+  to: '/' | '/budget' | '/expense' | '/history' | '/import' | '/income'
   id:
     | '__root__'
-    | '/_authenticated'
-    | '/auth'
-    | '/reset-password'
-    | '/_authenticated/budget'
-    | '/_authenticated/expense'
-    | '/_authenticated/history'
-    | '/_authenticated/import'
-    | '/_authenticated/income'
-    | '/_authenticated/'
+    | '/'
+    | '/budget'
+    | '/expense'
+    | '/history'
+    | '/import'
+    | '/income'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
-  AuthRoute: typeof AuthRoute
-  ResetPasswordRoute: typeof ResetPasswordRoute
+  IndexRoute: typeof IndexRoute
+  BudgetRoute: typeof BudgetRoute
+  ExpenseRoute: typeof ExpenseRoute
+  HistoryRoute: typeof HistoryRoute
+  ImportRoute: typeof ImportRoute
+  IncomeRoute: typeof IncomeRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/_authenticated': {
-      id: '/_authenticated'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AuthenticatedRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reset-password': {
-      id: '/reset-password'
-      path: '/reset-password'
-      fullPath: '/reset-password'
-      preLoaderRoute: typeof ResetPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_authenticated/': {
-      id: '/_authenticated/'
+    '/': {
+      id: '/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof AuthenticatedIndexRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/budget': {
-      id: '/_authenticated/budget'
+    '/budget': {
+      id: '/budget'
       path: '/budget'
       fullPath: '/budget'
-      preLoaderRoute: typeof AuthenticatedBudgetRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+      preLoaderRoute: typeof BudgetRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/expense': {
-      id: '/_authenticated/expense'
+    '/expense': {
+      id: '/expense'
       path: '/expense'
       fullPath: '/expense'
-      preLoaderRoute: typeof AuthenticatedExpenseRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+      preLoaderRoute: typeof ExpenseRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/history': {
-      id: '/_authenticated/history'
+    '/history': {
+      id: '/history'
       path: '/history'
       fullPath: '/history'
-      preLoaderRoute: typeof AuthenticatedHistoryRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+      preLoaderRoute: typeof HistoryRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/import': {
-      id: '/_authenticated/import'
+    '/import': {
+      id: '/import'
       path: '/import'
       fullPath: '/import'
-      preLoaderRoute: typeof AuthenticatedImportRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+      preLoaderRoute: typeof ImportRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/income': {
-      id: '/_authenticated/income'
+    '/income': {
+      id: '/income'
       path: '/income'
       fullPath: '/income'
-      preLoaderRoute: typeof AuthenticatedIncomeRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+      preLoaderRoute: typeof IncomeRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
 
-interface AuthenticatedRouteRouteChildren {
-  AuthenticatedBudgetRoute: typeof AuthenticatedBudgetRoute
-  AuthenticatedExpenseRoute: typeof AuthenticatedExpenseRoute
-  AuthenticatedHistoryRoute: typeof AuthenticatedHistoryRoute
-  AuthenticatedImportRoute: typeof AuthenticatedImportRoute
-  AuthenticatedIncomeRoute: typeof AuthenticatedIncomeRoute
-  AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
-}
-
-const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedBudgetRoute: AuthenticatedBudgetRoute,
-  AuthenticatedExpenseRoute: AuthenticatedExpenseRoute,
-  AuthenticatedHistoryRoute: AuthenticatedHistoryRoute,
-  AuthenticatedImportRoute: AuthenticatedImportRoute,
-  AuthenticatedIncomeRoute: AuthenticatedIncomeRoute,
-  AuthenticatedIndexRoute: AuthenticatedIndexRoute,
-}
-
-const AuthenticatedRouteRouteWithChildren =
-  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
-  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
-  AuthRoute: AuthRoute,
-  ResetPasswordRoute: ResetPasswordRoute,
+  IndexRoute: IndexRoute,
+  BudgetRoute: BudgetRoute,
+  ExpenseRoute: ExpenseRoute,
+  HistoryRoute: HistoryRoute,
+  ImportRoute: ImportRoute,
+  IncomeRoute: IncomeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

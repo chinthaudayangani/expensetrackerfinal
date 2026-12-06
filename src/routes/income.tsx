@@ -3,7 +3,7 @@ import { PageHeader, Panel } from "@/components/PageHeader";
 import { TransactionForm } from "@/components/TransactionForm";
 import { QuickTotals } from "@/components/QuickTotals";
 
-export const Route = createFileRoute("/_authenticated/income")({
+export const Route = createFileRoute("/income")({
   head: () => ({
     meta: [
       { title: "Add Income · Personal Expense Tracker" },
