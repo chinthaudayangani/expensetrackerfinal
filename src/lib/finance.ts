@@ -142,9 +142,23 @@ export function countByType(transactions: Transaction[]) {
 }
 
 export function expensesByCategory(transactions: Transaction[]) {
+  return totalsByCategory(transactions, "expense");
+}
+
+/** Monthly keys (yyyy-MM) present in the transactions, newest first. */
+export function transactionMonths(transactions: Transaction[]) {
+  return [...new Set(transactions.map((t) => t.date.slice(0, 7)))].sort().reverse();
+}
+
+/** Transactions in a month (yyyy-MM); "all" keeps everything. */
+export function filterByMonth(transactions: Transaction[], month: string) {
+  return month === "all" ? transactions : transactions.filter((t) => t.date.startsWith(month));
+}
+
+export function totalsByCategory(transactions: Transaction[], type: TransactionType) {
   const map = new Map<string, number>();
   for (const t of transactions) {
-    if (t.type !== "expense") continue;
+    if (t.type !== type) continue;
     map.set(t.category, (map.get(t.category) ?? 0) + toCents(t.amount));
   }
   return [...map.entries()]

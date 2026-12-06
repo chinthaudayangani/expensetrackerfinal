@@ -155,3 +155,26 @@ describe("monthly budget", () => {
     expect(s.isOver).toBe(true);
   });
 });
+
+import { filterByMonth, totalsByCategory, transactionMonths } from "./finance";
+describe("report helpers", () => {
+  const tx = (id: string, type: "income" | "expense", amount: number, date: string, category: string) =>
+    ({ id, type, amount, date, category, note: "", createdAt: 0 });
+  const list = [
+    tx("1", "income", 1000, "2026-12-01", "Salary"),
+    tx("2", "income", 200.5, "2026-12-03", "Salary"),
+    tx("3", "income", 50, "2026-11-20", "Gift"),
+    tx("4", "expense", 30, "2026-12-02", "Food"),
+  ];
+  it("sums income per source", () => {
+    expect(totalsByCategory(list, "income")).toEqual([
+      { category: "Salary", amount: 1200.5 },
+      { category: "Gift", amount: 50 },
+    ]);
+  });
+  it("lists months newest first and filters by month", () => {
+    expect(transactionMonths(list)).toEqual(["2026-12", "2026-11"]);
+    expect(filterByMonth(list, "2026-11").map((t) => t.id)).toEqual(["3"]);
+    expect(filterByMonth(list, "all")).toHaveLength(4);
+  });
+});

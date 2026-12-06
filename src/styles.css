@@ -221,3 +221,10 @@
 @utility animate-rise {
   animation: rise-in 0.35s ease-out both;
 }
+
+@media print {
+  @page { size: A4; margin: 12mm; }
+  html, body { background: #fff !important; print-color-adjust: exact; }
+  header.sticky, nav, footer, [data-sonner-toaster] { display: none !important; }
+  main { padding: 0 !important; max-width: none !important; }
+}

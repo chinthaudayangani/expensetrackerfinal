@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { History, LayoutDashboard, MinusCircle, PiggyBank, PlusCircle, Sprout, Upload } from "lucide-react";
+import { History, LayoutDashboard, MinusCircle, PiggyBank, PlusCircle, Printer, Sprout, Upload } from "lucide-react";
 
 const NAV = [
   { to: "/", label: "Dashboard", short: "Home", icon: LayoutDashboard, exact: true },
@@ -46,6 +46,16 @@ export function AppHeader() {
           )}
 
           <div className="flex shrink-0 items-center gap-2">
+            <Link
+              to="/report"
+              aria-label="Print summary"
+              title="Print summary"
+              className="flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-sm font-medium text-secondary-foreground shadow-card transition-colors hover:bg-secondary"
+              activeProps={{ className: "bg-secondary" }}
+            >
+              <Printer className="h-4 w-4" />
+              <span className="hidden sm:inline">Print</span>
+            </Link>
             <Link
               to="/import"
               className="flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-sm font-medium text-secondary-foreground shadow-card transition-colors hover:bg-secondary"
