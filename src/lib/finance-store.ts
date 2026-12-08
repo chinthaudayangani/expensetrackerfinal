@@ -83,18 +83,6 @@ export function addTransaction(input: {
   );
 }
 
-/** Saves many rows at once (e.g. from a bank statement). Rows with no positive amount are ignored. */
-export function importTransactions(
-  rows: { type: TransactionType; amount: number; date: string; category: string; note: string }[],
-) {
-  let next = getSnapshot();
-  const now = Date.now();
-  rows.forEach((r, i) => {
-    if (r.amount > 0) next = addTx(next, { ...r, id: crypto.randomUUID(), createdAt: now + i });
-  });
-  commit(next);
-}
-
 export function deleteTransaction(id: string) {
   commit(removeTx(getSnapshot(), id));
 }
