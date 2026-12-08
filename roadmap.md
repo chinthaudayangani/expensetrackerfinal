@@ -5,4 +5,4 @@
 - [x] History page: clear income/expense colours, delete button per row, totals update after deletion
 - [x] Mobile: perfect phone layout — spacing and mobile-friendly navigation
 - [x] Soft green colour theme throughout the app; more modern and polished while staying simple
-- [x] Bank statement import removed on request — no Excel/CSV upload anywhere
+- [x] Bank statement (Excel/CSV) import re-added on request
